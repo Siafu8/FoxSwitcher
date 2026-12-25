@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+    <title>FoxSwitcher</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand"><img src="fox.webp" alt="" width="44" height="44" id="fox" /><h1><b>Fox</b>Switcher</h1></div>
+      <button class="find" type="button" id="find"><svg><use href="#i-search" /></svg><span data-t="find"></span><kbd>Ctrl K</kbd></button>
+      <div class="top-actions">
+        <button class="primary" type="button" id="add"><svg><use href="#i-plus" /></svg><span data-t="add"></span></button>
+        <button class="icon" type="button" id="skills" data-tip="skillsLibrary" aria-pressed="false"><svg><use href="#i-spark" /></svg></button>
+        <button class="icon" type="button" id="transfer" data-tip="transfer" aria-haspopup="menu"><svg><use href="#i-transfer" /></svg></button>
+        <button class="icon" type="button" id="privacy" data-tip="privacy" aria-pressed="false"><svg><use href="#i-eye" /></svg></button>
+        <button class="icon" type="button" id="settings" data-tip="settings" aria-haspopup="menu"><svg><use href="#i-gear" /></svg></button>
+      </div>
+      <div class="window-buttons"><button type="button" id="w-min" aria-label="−"><svg><use href="#i-min" /></svg></button><button type="button" id="w-max" aria-label="□"><svg><use href="#i-max" /></svg></button><button type="button" id="w-close" aria-label="×"><svg><use href="#i-close" /></svg></button></div>
+    </header>
+
+    <section class="skills-page" id="skills-page" hidden>
+      <nav class="skills-tabs" id="skills-tabs" aria-label="Skills"></nav>
+      <div class="skills-body">
+        <div class="skills-head"><button class="ghost" type="button" id="skills-back" data-tip="back"><svg><use href="#i-back" /></svg></button><div><h2 data-t="skillsTitle"></h2><p data-t="skillsText"></p></div>
+          <label class="skills-find"><svg><use href="#i-search" /></svg><span class="sr" data-t="searchSkills"></span><input type="search" id="skills-search" autocomplete="off" spellcheck="false" /></label>
+          <div class="seg" id="skills-to"><button type="button" data-to="both" data-t="forBoth"></button><button type="button" data-to="codex">Codex</button><button type="button" data-to="claude">Claude</button></div>
+          <button class="ghost" type="button" id="skills-add" data-tip="addFolder"><svg><use href="#i-plus" /></svg></button><button class="ghost" type="button" id="skills-open" data-tip="openFolder"><svg><use href="#i-open" /></svg></button></div>
+        <div class="skills-scroll" id="skills-scroll"><p class="skills-note" id="skills-note" hidden></p><div class="packs" id="skills-packs"></div><ul class="skills-list" id="skills-list"></ul></div>
+      </div>
+    </section>
+    <main id="main">
+      <section class="hero" id="hero"></section>
+      <section class="side">
+        <div class="side-head"><h2 data-t="accounts"></h2><span class="count" id="count"></span>
+          <label class="sort"><span class="sr" data-t="sort"></span><select id="sort"><option value="left"></option><option value="soon"></option><option value="name"></option></select></label></div>
+        <ul class="accounts" id="accounts"></ul>
+      </section>
+      <section class="lane-box">
+        <div class="lane-head"><h2 data-t="timeline"></h2><div class="seg" id="span"><button type="button" data-span="24" aria-pressed="true" data-t="day"></button><button type="button" data-span="168" aria-pressed="false" data-t="week"></button></div></div>
+        <div class="lanes" id="lanes"></div>
+      </section>
+      <section class="empty" id="empty" hidden><img src="fox.webp" alt="" width="150" height="150" /><h2 data-t="emptyTitle"></h2><p data-t="emptyText"></p><button class="primary" type="button" id="empty-add"><svg><use href="#i-plus" /></svg><span data-t="add"></span></button></section>
+    </main>
+
+    <div class="menu" id="menu" hidden role="menu"></div>
+    <div class="tip" id="tip" hidden></div>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+    <dialog id="dialog"></dialog>
+    <dialog id="palette" class="palette"></dialog>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs><linearGradient id="g-main" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb35c" /><stop offset="1" stop-color="#ff6a00" /></linearGradient><linearGradient id="g-low" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a7a" /><stop offset="1" stop-color="#f0323c" /></linearGradient></defs>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.7 5 3.3 7.6 8.5 8.6C15.3 12.6 12.7 15.2 12 20.5c-.7-5.3-3.3-7.9-8.5-8.9C8.7 10.6 11.3 8 12 3zM19 3v4M21 5h-4" /></symbol>
+      <symbol id="i-transfer" viewBox="0 0 24 24"><path d="M8 4v14m0 0-4-4m4 4 4-4M16 20V6m0 0-4 4m4-4 4 4" /></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="2.8" /></symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M4 4l16 16M9.9 5.8A9 9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.7 3.4M6.3 7.5A16 16 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4-.9" /></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6" /></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><path d="M12 5.5v.1M12 12v.1M12 18.5v.1" stroke-width="3" /></symbol>
+      <symbol id="i-min" viewBox="0 0 24 24"><path d="M6 12h12" /></symbol>
+      <symbol id="i-max" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17" /></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4.5h4.5M4 13a8 8 0 0 0 14.9 3M20 20v-4.5h-4.5" /></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5M12 8v.1" /></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7M10.5 11v5M13.5 11v5" /></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M5 19l1-4L15.5 5.5a2 2 0 0 1 3 3L9 18l-4 1z" /></symbol>
+      <symbol id="i-login" viewBox="0 0 24 24"><path d="M14 4h4.5v16H14M4 12h10m-3.5-3.5L14 12l-3.5 3.5" /></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24"><path d="M5 9h13m-3.5-3.5L18 9l-3.5 3.5M19 15H6m3.5-3.5L6 15l3.5 3.5" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21h4" /></symbol>
+      <symbol id="i-open" viewBox="0 0 24 24"><path d="M13.5 4.5H19.5V10.5M19.5 4.5 11 13M17 14v5.5H4.5V7H10" /></symbol>
+      <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 3 19.5h18zM12 10v4.5M12 17v.1" /></symbol>
+    </svg>
+    <script src="texts.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

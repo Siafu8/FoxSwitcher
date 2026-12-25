@@ -1,0 +1,14 @@
+node_modules/
+release*/
+verify-*/
+_archive/
+dist/
+*.exe
+*.blockmap
+*.log
+.env*
+auth.json
+*.dpapi
+profiles.json
+HANDOFF.md
+DESIGN_HANDOFF.md

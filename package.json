@@ -1,0 +1,77 @@
+{
+  "name": "foxswitcher",
+  "version": "2.0.0",
+  "author": "Siafu",
+  "description": "Accounts, limits and skills for Codex and Claude Code",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "demo": "electron . --demo",
+    "test": "node --test test/unit.test.js",
+    "test:many": "node --test test/many.test.js test/catalog.test.js test/install-1.test.js test/install-2.test.js test/install-3.test.js test/install-4.test.js",
+    "test:ui": "node --test test/ui.test.js",
+    "test:app": "node --test test/app.test.js",
+    "build": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.codexswitcher.app",
+    "productName": "FoxSwitcher",
+    "directories": {
+      "output": "release-2.0.0"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "signExecutable": false,
+      "icon": "assets/foxswitch.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "FoxSwitcher-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": false,
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "FoxSwitcher",
+      "artifactName": "FoxSwitcher-${version}-Setup-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "FoxSwitcher-${version}-Portable-${arch}.${ext}"
+    },
+    "electronLanguages": [
+      "ru",
+      "uk",
+      "en-US"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "enableCookieEncryption": false
+    }
+  }
+}
